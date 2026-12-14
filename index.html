@@ -1,6 +1,10 @@
 <!doctype html><html lang="fr-CA"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11100e"><title>La Goutte à Papa</title><style>
 :root{color-scheme:dark;--bg:#100f0e;--panel:#1c1a17;--gold:#dfbf80;--muted:#b6ab98;--line:#40382d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f8f1e6;font:15px/1.5 system-ui,-apple-system,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.app{max-width:1050px;margin:auto;padding:22px 18px 90px}.top{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}@media(max-width:520px){.top{flex-wrap:wrap}.top #accountBar{margin-left:auto}}.brand{font:clamp(25px,5vw,39px) Georgia,serif}.tag{color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;font-size:10px}.intro{padding:18px 0 8px}.intro h1{font:clamp(30px,6vw,49px) Georgia,serif;margin:6px 0}.muted{color:var(--muted)}.btn{border:1px solid var(--gold);background:var(--gold);color:#1a1510;border-radius:9px;padding:10px 14px;font-weight:700}.btn.ghost{background:transparent;color:var(--gold)}.btn.small{font-size:13px;padding:7px 10px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.field{background:#27231e;border:1px solid var(--line);border-radius:9px;color:white;padding:11px;width:100%;min-width:0}.toolbar{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}.toolbar input{flex:1;min-width:180px}.toolbar select{width:auto}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;color:inherit}.cover{aspect-ratio:3/4;height:auto;background:#1b1715;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.cover img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#1b1715}.cover span{font-size:68px}.coverTitle{position:static;display:block;padding:12px 14px 3px;background:transparent;color:#f8f1e6;text-shadow:none;font:21px/1.25 Georgia,serif;overflow-wrap:anywhere}.cardbody{padding:15px}.card h3{font:22px Georgia,serif;margin:4px 0 10px}.badge{font-size:11px;color:var(--gold);text-transform:uppercase}.heart{border:0;background:none;color:var(--gold);font-size:24px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:23px;margin:25px auto;max-width:620px}.panel h2,.dialog h2{font:30px Georgia,serif;margin:6px 0 17px}.form{display:grid;gap:13px}.form label{display:grid;gap:5px}.notice{color:#e9c88e;background:#342b20;border-radius:8px;padding:11px}.overlay{position:fixed;inset:0;background:#000b;display:grid;place-items:center;overflow:auto;padding:18px;z-index:5}.dialog{position:relative;width:min(100%,650px);max-height:94vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px}.close{position:absolute;right:14px;top:10px;background:transparent;border:0;color:var(--gold);font-size:27px}.hero{height:auto;min-height:0;background:#1b1715;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:visible}.hero img{display:block;width:auto;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#1b1715}.hero span{font-size:85px}li{margin:9px 0}.hidden{display:none!important}.status{color:var(--gold);margin:12px 0}.admin-member{padding:12px 0;border-bottom:1px solid var(--line)}.admin-member .row{margin-top:7px}.admin-member strong{overflow-wrap:anywhere}.btn:disabled{opacity:.5;cursor:wait}.bottom{position:fixed;bottom:0;left:0;right:0;background:#191714f2;border-top:1px solid var(--line);padding:10px;display:flex;justify-content:center;gap:10px}.bottom button{background:none;color:var(--gold);border:0;padding:7px 15px}.tabs{display:flex;gap:10px;margin-bottom:16px}.tabs button{background:none;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:7px 14px}.tabs button.active{color:var(--gold);border-color:var(--gold)}@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{font-size:18px}}@media(max-width:420px){.grid{gap:10px}.cardbody{padding:10px}.card h3{font-size:16px}.brand{font-size:25px}.dialog{padding:16px}}@media print{.top,.intro,.toolbar,.bottom,.actions,.close,.tabs{display:none!important}.overlay{position:static;background:white}.dialog{color:black;background:white;border:0}.app{display:none}}
-</style></head><body><main class="app"><header class="top"><div><div class="tag">Collection privée · Mixologie</div><div class="brand">La Goutte à Papa <span style="color:var(--gold)">✦</span></div></div><div id="accountBar" class="row hidden"><button id="profile" class="btn ghost small">👤 <span id="displayName">Mon profil</span></button><button id="logout" class="btn ghost small">Déconnexion</button></div></header><section id="gate" class="panel"><div class="tag">Accès réservé</div><h2>Bienvenue à votre bar privé</h2><p class="status" id="authStatus" aria-live="polite">Connexion requise</p><form id="loginForm" class="form"><label>Courriel<input class="field" name="email" type="email" autocomplete="username" required></label><label>Mot de passe<input class="field" name="password" type="password" autocomplete="current-password" required></label><button class="btn">Se connecter</button></form><div class="row" style="margin-top:16px"><button class="btn ghost small" id="config" type="button">⚙ Configurer Supabase</button></div></section><section id="private" class="hidden"><div class="intro"><div class="row"><button class="btn" id="add">＋ Nouvelle recette</button><button class="btn ghost small" id="settings" type="button" aria-label="Paramètres de la bibliothèque">⚙ Paramètres</button></div><p class="status hidden" id="syncStatus" role="alert" aria-live="assertive"></p><button id="backup" class="hidden" type="button" tabindex="-1">Sauvegarder</button><button id="refresh" class="hidden" type="button" tabindex="-1">Actualiser</button></div><div class="toolbar"><input id="search" class="field" placeholder="Rechercher une recette ou un ingrédient" aria-label="Rechercher"><select id="filter" class="field" aria-label="Filtrer"><option value="all">Tous les cocktails</option><option value="sans">Sans alcool</option><option value="avec">Avec alcool</option><option value="fav">Favoris</option></select></div><div class="row between"><span class="tag" id="count"></span><div class="tabs"><button id="allTab" class="active">Collection</button><button id="favTab">♡ Favoris</button></div></div><div id="grid" class="grid"></div></section></main><nav id="bottom" class="bottom hidden"><button id="homeNav">⌂ Collection</button><button id="favNav">♡ Favoris</button><button id="addNav">＋ Ajouter</button></nav><div id="modal" class="overlay hidden"><div class="dialog" id="dialog"></div></div>
+</style></head><body><main class="app"><header class="top"><div><div class="tag">Collection privée · Mixologie</div><div class="brand">La Goutte à Papa <span style="color:var(--gold)">✦</span></div></div><div id="accountBar" class="row hidden"><button id="profile" class="btn ghost small">👤 <span id="displayName">Mon profil</span></button><button id="logout" class="btn ghost small">Déconnexion</button></div></header><section id="gate" class="panel"><div class="tag">Accès réservé</div><h2>Bienvenue à votre bar privé</h2><p class="status" id="authStatus" aria-live="polite">Connexion requise</p><div id="passwordless" class="form" style="margin-bottom:18px">
+<button class="btn" type="button" id="googleLogin">Continuer avec Google</button>
+<form id="magicForm" class="form"><label>Recevoir un lien de connexion par courriel<input class="field" name="email" type="email" autocomplete="email" required placeholder="votre@courriel.com"></label><button class="btn ghost" type="submit">✉ Recevoir un lien de connexion</button></form>
+<p class="muted" style="margin:0">Accès réservé aux membres invités. Aucun mot de passe à créer.</p></div>
+<details id="legacyLogin"><summary style="color:var(--gold);cursor:pointer">Connexion actuelle avec mot de passe (transition)</summary><form id="loginForm" class="form" style="margin-top:12px"><label>Courriel<input class="field" name="email" type="email" autocomplete="username" required></label><label>Mot de passe<input class="field" name="password" type="password" autocomplete="current-password" required></label><button class="btn">Se connecter</button></form></details><div class="row" style="margin-top:16px"><button class="btn ghost small" id="config" type="button">⚙ Configurer Supabase</button></div></section><section id="private" class="hidden"><div class="intro"><div class="row"><button class="btn" id="add">＋ Nouvelle recette</button><button class="btn ghost small" id="settings" type="button" aria-label="Paramètres de la bibliothèque">⚙ Paramètres</button></div><p class="status hidden" id="syncStatus" role="alert" aria-live="assertive"></p><button id="backup" class="hidden" type="button" tabindex="-1">Sauvegarder</button><button id="refresh" class="hidden" type="button" tabindex="-1">Actualiser</button></div><div class="toolbar"><input id="search" class="field" placeholder="Rechercher une recette ou un ingrédient" aria-label="Rechercher"><select id="filter" class="field" aria-label="Filtrer"><option value="all">Tous les cocktails</option><option value="sans">Sans alcool</option><option value="avec">Avec alcool</option><option value="fav">Favoris</option></select></div><div class="row between"><span class="tag" id="count"></span><div class="tabs"><button id="allTab" class="active">Collection</button><button id="favTab">♡ Favoris</button></div></div><div id="grid" class="grid"></div></section></main><nav id="bottom" class="bottom hidden"><button id="homeNav">⌂ Collection</button><button id="favNav">♡ Favoris</button><button id="addNav">＋ Ajouter</button></nav><div id="modal" class="overlay hidden"><div class="dialog" id="dialog"></div></div>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 (()=>{'use strict';
@@ -22,10 +26,65 @@ const status=t=>{
 function configValid(){try{const u=new URL(cfg?.url);return u.protocol==='https:'&&u.pathname==='/'&&!!cfg.key&&/^sb_publishable_[\w-]+$|^eyJ[\w.-]+$/.test(cfg.key)}catch{return false}}
 function clearPrivate(){stopRealtime();recipes=[];revision=0;familyId=null;loaded=false;render();$('private').classList.add('hidden');$('bottom').classList.add('hidden');$('accountBar').classList.add('hidden');$('displayName').textContent='Mon profil';$('gate').classList.remove('hidden');close();}
 function setSession(s){session=s?{...s,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600)}:null;if(session)sessionStorage.setItem(sessionKey,JSON.stringify(session));else sessionStorage.removeItem(sessionKey);if(session?.access_token&&realtimeClient)realtimeClient.realtime.setAuth(session.access_token)}
+let authClient=null,oauthStarting=false;
+function getAuthClient(){
+ if(authClient)return authClient;
+ if(!configValid()||!window.supabase?.createClient)throw Error('Configurez Supabase ou attendez le chargement.');
+ authClient=window.supabase.createClient(cfg.url,cfg.key,{
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'goutte-oauth-session'}
+ });
+ authClient.auth.onAuthStateChange((event,next)=>{
+  if(event==='TOKEN_REFRESHED'&&next){setSession(next)}
+  if(event==='SIGNED_OUT'&&session?.access_token){setSession(null);clearPrivate()}
+ });
+ return authClient;
+}
+async function resumeOAuth(){
+ if(!configValid()||!window.supabase?.createClient)return false;
+ const client=getAuthClient();
+ const {data,error}=await client.auth.getSession();
+ if(error)throw error;
+ if(!data.session)return false;
+ setSession(data.session);
+ await pull();if(loaded)start();return loaded;
+}
+async function oauthGoogle(){
+ if(oauthStarting)return;
+ oauthStarting=true;authStatus('Redirection vers Google…');
+ try{
+  const client=getAuthClient();
+  const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  if(error)throw error;
+ }catch(error){authStatus('⚠ '+error.message);oauthStarting=false}
+}
+async function sendMagicLink(event){
+ event.preventDefault();
+ const form=event.currentTarget;const email=form.elements.namedItem('email').value.trim().toLowerCase();
+ const button=form.querySelector('button[type="submit"]');button.disabled=true;
+ authStatus('Envoi du lien sécurisé…');
+ try{
+  const client=getAuthClient();
+  const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
+  if(error)throw error;
+  authStatus('✓ Vérifiez votre boîte courriel. Ouvrez le lien sur ce même appareil.');
+ }catch(error){authStatus('⚠ '+error.message)}finally{button.disabled=false}
+}
 async function api(path,{method='GET',body,auth=true}={}){if(!configValid())throw Error('Configurez votre URL et votre clé publique Supabase.');if(auth)await refreshToken();const h={apikey:cfg.key};if(body!==undefined)h['Content-Type']='application/json';if(auth&&session?.access_token)h.Authorization='Bearer '+session.access_token;const res=await fetch(cfg.url.replace(/\/$/,'')+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body)});const text=await res.text();let data;try{data=text?JSON.parse(text):null}catch{data=text}if(!res.ok)throw Error(data?.message||data?.msg||data?.error_description||data?.error||'Erreur HTTP '+res.status);return data}
 async function refreshToken(){if(!session)throw Error('Connexion requise');if(Date.now()<(session.expires_at||0)*1000-60000)return;if(!session.refresh_token)throw Error('Session expirée');const result=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:session.refresh_token},auth:false});setSession(result)}
 async function loadProfile(){const user=await api('/auth/v1/user');if(!user?.id||user.id!==session?.user?.id)throw Error('Session invalide');session.user=user;setSession(session);$('displayName').textContent=String(user.user_metadata?.full_name||'Mon profil').trim()||'Mon profil'}
-async function fetchFamily(){const members=await api('/rest/v1/cocktail_family_members?select=family_id&limit=1');if(!members?.length)throw Error('Votre compte ne fait pas partie de la bibliothèque familiale.');familyId=members[0].family_id;const rows=await api('/rest/v1/cocktail_families?select=recipes,revision&id=eq.'+encodeURIComponent(familyId));if(!rows?.length)throw Error('Bibliothèque familiale introuvable');return rows[0]}
+async function fetchFamily(){
+ let members=await api('/rest/v1/cocktail_family_members?select=family_id&limit=1');
+ if(!members?.length&&authClient){
+  // L'invitation est consommée seulement après validation serveur du courriel authentifié.
+  try{await api('/rest/v1/rpc/claim_cocktail_invitation',{method:'POST',body:{}})}
+  catch(error){if(!/404|not found|PGRST202/i.test(error.message))throw error}
+  members=await api('/rest/v1/cocktail_family_members?select=family_id&limit=1');
+ }
+ if(!members?.length)throw Error('Ce compte n’est pas invité à la bibliothèque. Contactez l’administrateur.');
+ familyId=members[0].family_id;
+ const rows=await api('/rest/v1/cocktail_families?select=recipes,revision&id=eq.'+encodeURIComponent(familyId));
+ if(!rows?.length)throw Error('Bibliothèque familiale introuvable');return rows[0]
+}
 function favoriteKey(){return 'goutteFavorites_'+(session?.user?.id||'')}function favorites(){try{return JSON.parse(localStorage.getItem(favoriteKey()))||[]}catch{return []}}function toggleFav(id){const set=new Set(favorites());set.has(id)?set.delete(id):set.add(id);localStorage.setItem(favoriteKey(),JSON.stringify([...set]));render()}
 // Realtime ne transmet qu'une notification de changement; les recettes sont relues via REST et RLS.
 function stopRealtime(){
@@ -161,9 +220,21 @@ async function showMembers(){
   const data=await adminCall('list');
   if(!$('memberList'))return;
   const members=Array.isArray(data.members)?data.members:[];
-  $('adminMessage').textContent=members.length+' membre(s)';
+  $('adminMessage').textContent=members.length+' membre(s) actif(s)';
   $('memberList').innerHTML=members.map(m=>'<div class="admin-member"><strong>'+esc(m.name||'Sans nom')+'</strong><div class="muted">'+esc(m.email||'Courriel indisponible')+'</div><div class="row">'+(m.admin?'<span class="tag">Administrateur</span>':
     '<button type="button" class="btn ghost small" data-edit-member="'+esc(m.id)+'">Modifier</button><button type="button" class="btn ghost small" data-remove-member="'+esc(m.id)+'">Retirer l’accès</button>')+'</div></div>').join('');
+  const invitations=Array.isArray(data.invitations)?data.invitations:[];
+  if(invitations.length){
+   const block=document.createElement('div');
+   block.innerHTML='<h3>Invitations en attente</h3>'+invitations.map(x=>'<div class="admin-member"><strong>'+esc(x.name||'Sans nom')+'</strong><div class="muted">'+esc(x.email)+'</div><button class="btn ghost small" type="button" data-cancel-invite="'+esc(x.email)+'">Retirer l’invitation</button></div>').join('');
+   $('memberList').append(block);
+   block.onclick=async e=>{const button=e.target.closest('[data-cancel-invite]');if(!button)return;
+    if(!confirm('Retirer l’invitation pour '+button.dataset.cancelInvite+' ?'))return;
+    try{await adminCall('cancel_invite',{email:button.dataset.cancelInvite});await showMembers()}
+    catch(error){adminMessage('⚠ '+error.message)}
+   };
+  }
+
   $('memberList').onclick=e=>{
    const edit=e.target.closest('[data-edit-member]');
    const remove=e.target.closest('[data-remove-member]');
@@ -174,17 +245,15 @@ async function showMembers(){
 }
 function memberForm(member){
  const edit=Boolean(member);
- show('<div class="tag">Administration</div><h2>'+(edit?'Modifier un membre':'Ajouter un membre')+'</h2><form class="form" id="memberForm"><label>Nom complet<input class="field" name="name" maxlength="100" required></label><label>Courriel<input class="field" name="email" type="email" required></label><label>'+(edit?'Nouveau mot de passe (laisser vide pour conserver)':'Mot de passe initial (12 caractères minimum)')+'<input class="field" name="password" type="password" minlength="12" autocomplete="new-password" '+(edit?'':'required')+'></label><div class="row"><button class="btn" type="submit">'+(edit?'Enregistrer':'Créer le membre')+'</button><button type="button" class="btn ghost" id="memberCancel">Retour</button></div><p class="status" id="adminMessage" role="status"></p></form>');
+ show('<div class="tag">Administration</div><h2>'+(edit?'Modifier un membre':'Inviter un membre')+'</h2><form class="form" id="memberForm"><label>Nom complet<input class="field" name="name" maxlength="100" required></label><label>Courriel autorisé<input class="field" name="email" type="email" required></label><p class="muted">Aucun mot de passe. Le membre utilisera Google ou un lien reçu par courriel.</p><div class="row"><button class="btn" type="submit">'+(edit?'Enregistrer':'Autoriser ce courriel')+'</button><button type="button" class="btn ghost" id="memberCancel">Retour</button></div><p class="status" id="adminMessage" role="status"></p></form>');
  $('memberCancel').onclick=showMembers;
- const form=$('memberForm');
- if(edit){form.elements.namedItem("name").value=member.name||'';form.elements.namedItem("email").value=member.email||''}
- form.onsubmit=async e=>{
-  e.preventDefault();const button=form.querySelector('button[type="submit"]');button.disabled=true;adminMessage('Traitement en cours…');
-  const payload={name:form.elements.namedItem("name").value.trim(),email:form.elements.namedItem("email").value.trim().toLowerCase()};
-  const password=form.elements.namedItem("password").value;
-  if(!edit||password)payload.password=password;
+ const f=$('memberForm');
+ if(edit){f.elements.namedItem('name').value=member.name||'';f.elements.namedItem('email').value=member.email||''}
+ f.onsubmit=async e=>{
+  e.preventDefault();const button=f.querySelector('button[type="submit"]');button.disabled=true;adminMessage('Enregistrement…');
+  const payload={name:f.elements.namedItem('name').value.trim(),email:f.elements.namedItem('email').value.trim().toLowerCase()};
   if(edit)payload.id=member.id;
-  try{await adminCall(edit?'update':'create',payload);form.elements.namedItem("password").value='';await showMembers()}
+  try{await adminCall(edit?'update':'invite',payload);await showMembers()}
   catch(error){adminMessage('⚠ '+error.message);button.disabled=false}
  };
 }
@@ -194,7 +263,7 @@ async function removeMember(member){
  catch(error){adminMessage('⚠ '+error.message)}
 }
 $('backup').onclick=()=>{if(!loaded)return;const blob=new Blob([JSON.stringify({version:1,recipes},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='la-goutte-a-papa-sauvegarde.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$('profile').onclick=()=>{if(!loaded)return;show('<h2>Mon profil</h2><form id="profileForm" class="form"><label>Nom complet<input id="fullNameInput" class="field" required maxlength="100"></label><button class="btn">Enregistrer</button><p id="profileStatus" class="status"></p></form>');$('fullNameInput').value=session.user?.user_metadata?.full_name||'';$('profileForm').onsubmit=async e=>{e.preventDefault();const name=$('fullNameInput').value.trim();if(name.length<2)return;try{await api('/auth/v1/user',{method:'PUT',body:{data:{full_name:name}}});await loadProfile();close()}catch(err){$('profileStatus').textContent=err.message}}};$('logout').onclick=()=>{stopRealtime();clearInterval(timer);setSession(null);clearPrivate();authStatus('Vous êtes déconnecté.');};
+$('profile').onclick=()=>{if(!loaded)return;show('<h2>Mon profil</h2><form id="profileForm" class="form"><label>Nom complet<input id="fullNameInput" class="field" required maxlength="100"></label><button class="btn">Enregistrer</button><p id="profileStatus" class="status"></p></form>');$('fullNameInput').value=session.user?.user_metadata?.full_name||'';$('profileForm').onsubmit=async e=>{e.preventDefault();const name=$('fullNameInput').value.trim();if(name.length<2)return;try{await api('/auth/v1/user',{method:'PUT',body:{data:{full_name:name}}});await loadProfile();close()}catch(err){$('profileStatus').textContent=err.message}}};$('logout').onclick=async()=>{stopRealtime();clearInterval(timer);try{if(authClient)await authClient.auth.signOut()}catch{}setSession(null);clearPrivate();authStatus('Vous êtes déconnecté.');};
 $('config').onclick=()=>{
  show('<div class="tag">Connexion familiale</div><h2>Configurer Supabase</h2><p class="muted">Collez exactement deux lignes : la première pour l’URL du projet, la deuxième pour la clé API publique (Publishable key). Ne saisissez jamais de clé secrète.</p><form id="cfgForm" class="form"><label for="supabaseBlock">URL et clé API publique<textarea id="supabaseBlock" class="field" name="connection" rows="2" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" required placeholder="https://votre-projet.supabase.co&#10;sb_publishable_..."></textarea></label><button class="btn">Enregistrer</button></form>');
  const block=$('supabaseBlock');
@@ -224,6 +293,8 @@ $('modal').addEventListener('submit',e=>{
  authStatus('Configuration enregistrée. Connectez votre compte.');
 });
 // Connexion automatique après remplissage des identifiants, y compris Mots de passe Apple.
+$('googleLogin').onclick=oauthGoogle;
+$('magicForm').onsubmit=sendMagicLink;
 const loginForm=$('loginForm');
 let loginInProgress=false, autoLoginTimer=null, lastFailedPair=null;
 async function connectUser(){
@@ -289,9 +360,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)observeAut
 function start(){clearInterval(timer);timer=setInterval(()=>{if(session&&loaded&&!busy&&!document.hidden&&$('modal').classList.contains('hidden'))pull()},30000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session&&loaded){flushRealtime();pull()}});
 window.addEventListener('online',()=>{if(session&&loaded){startRealtime();pull()}});
-window.addEventListener('load',()=>{if(session&&loaded)startRealtime()});
+window.addEventListener('load',async()=>{try{if(await resumeOAuth())return;if(session&&loaded)startRealtime()}catch(error){authStatus('⚠ '+error.message)}});
 // Ne jamais récupérer les anciennes données de recettes enregistrées localement.
 // Leur stockage n'est pas utilisé pour afficher la bibliothèque.
-if(session&&configValid()){authStatus('Vérification de la session…');pull().then(()=>{if(loaded)start()})}else{setSession(null);clearPrivate();authStatus('Connectez-vous pour accéder aux recettes.')}
+if(session&&configValid()&&!new URLSearchParams(location.search).has('code')){authStatus('Vérification de la session…');pull().then(()=>{if(loaded)start()})}else{setSession(null);clearPrivate();authStatus('Connectez-vous avec Google ou par courriel.')}
 })();
 </script></body></html>
