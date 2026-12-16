@@ -1,0 +1,42 @@
+name: Integrer le theme clair sur validation
+on:
+  push:
+    branches: [validation]
+    paths:
+      - 'scripts/integrer_theme.py'
+      - 'theme-ivoire.css'
+      - '.github/workflows/integrer-theme-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  integrer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: validation
+          persist-credentials: true
+      - name: Appliquer les styles et verifier la conservation du JavaScript
+        run: python3 scripts/integrer_theme.py
+      - name: Verifier le JavaScript et les fichiers
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s = Path('index.html').read_text(encoding='utf-8')
+          assert '/* FIN THEME IVOIRE CHAMPAGNE */' in s
+          assert s.count('</style>') == 1
+          assert all(k in s for k in ('getAuthClient', 'startRealtime', 'googleLogin', 'appleLogin', 'facebookLogin'))
+          Path('/tmp/app.js').write_text(s.split('<script>',1)[1].split('</script>',1)[0], encoding='utf-8')
+          PY
+          node --check /tmp/app.js
+      - name: Enregistrer index.html sur validation uniquement
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'design: integrer Ivoire et Champagne dans index.html'
+            git push origin HEAD:validation
+          fi
