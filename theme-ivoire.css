@@ -1,0 +1,17 @@
+/* La Goutte à Papa : proposition de thème Ivoire & Champagne. À charger après les styles actuels. */
+:root{color-scheme:light;--bg:#f7f3ec;--panel:#fffdf9;--gold:#a36a2a;--muted:#6d6255;--line:#e1d5c6}
+body{background:linear-gradient(180deg,#fbf8f2 0%,#f4ede3 100%);color:#30271f}
+.top{border-bottom-color:#dbcab5}.brand{color:#493021}.tag{color:#96602a}
+.intro h1{color:#3b2a1d}.card{box-shadow:0 8px 28px #61422212;border-color:#e5d9ca}
+.cover,.cover img,.hero,.hero img{background:#eee4d8}
+.coverTitle,.card h3{color:#38271d}
+.btn{background:#a56e35;border-color:#a56e35;color:#fffdf9}
+.btn.ghost{background:#fffaf4;color:#85531f;border-color:#cbb18f}
+.field{background:#fffdf9;color:#30271f;border-color:#d7c8b6}.field::placeholder{color:#84796d}
+.bottom{background:#fffaf3f2;box-shadow:0 -3px 18px #3e291512}
+.bottom button,.tabs button.active{color:#87521c}
+.dialog{background:#fffdf9;color:#30271f;border-color:#dfcfbb}
+.overlay{background:#31281c99}.tabs button{color:#655b50}.tabs button.active{border-color:#a56e35}
+.notice{color:#6e471d;background:#fff1d9;border:1px solid #e4cba2}
+.social-google{background:#fff;color:#202124}.social-apple{background:#000;color:#fff}.social-facebook{background:#1877f2;color:#fff}
+@media print{body{background:#fff}}
