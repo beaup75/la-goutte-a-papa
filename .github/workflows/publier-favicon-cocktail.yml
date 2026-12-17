@@ -1,0 +1,68 @@
+name: Publier le favicon cocktail en production
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publier-favicon-cocktail.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le site officiel
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Récupérer le favicon validé
+        uses: actions/checkout@v4
+        with:
+          repository: beaup75/la-goutte-a-papa-validation
+          ref: 2d21c97f2fabf3bd25c33920658ac889bb75fa41
+          path: preview-assets
+      - name: Construire les icônes et corriger les titres
+        run: |
+          python3 -m pip install --quiet cairosvg pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image
+          import re,cairosvg
+          p=Path('index.html')
+          html=p.read_text(encoding='utf-8')
+          assert 'Mes recettes préférées' in html and 'getAuthClient' in html
+          html,n=re.subn(r'<title>[^<]*</title>','<title>Mes recettes préférées</title>',html,count=1)
+          assert n==1
+          html=re.sub(r'(Mes recettes préférées)\s*<span[^>]*aria-label="cocktail"[^>]*>\s*🍸\s*</span>',r'\1',html,count=1)
+          html=re.sub(r'<link\b[^>]*\brel=["\x27](?:shortcut icon|icon|apple-touch-icon)["\x27][^>]*>', '', html, flags=re.I)
+          html=html.replace('</head>','<link rel="icon" type="image/png" sizes="32x32" href="./cocktail-prod-v3-32.png"><link rel="icon" type="image/x-icon" href="./cocktail-prod-v3.ico"><link rel="apple-touch-icon" sizes="180x180" href="./cocktail-prod-v3-180.png"></head>',1)
+          p.write_text(html,encoding='utf-8')
+          svg=Path('preview-assets/favicon.svg').read_bytes()
+          def raster(size):
+              return Image.open(BytesIO(cairosvg.svg2png(bytestring=svg,output_width=size,output_height=size))).convert('RGBA')
+          raster(32).save('cocktail-prod-v3-32.png')
+          raster(180).save('cocktail-prod-v3-180.png')
+          raster(64).save('cocktail-prod-v3.ico',format='ICO',sizes=[(16,16),(32,32),(48,48),(64,64)])
+          for f in ('cocktail-prod-v3-32.png','cocktail-prod-v3-180.png','cocktail-prod-v3.ico'): assert Path(f).stat().st_size>0
+          assert '<title>Mes recettes préférées</title>' in html
+          PY
+      - name: Vérifier les scripts
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html=Path('index.html').read_text(encoding='utf-8')
+          for i,s in enumerate(re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',html,re.S)):
+              Path(f'/tmp/production-{i}.js').write_text(s,encoding='utf-8')
+          PY
+          for f in /tmp/production-*.js; do node --check "$f"; done
+      - name: Enregistrer le site officiel
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html cocktail-prod-v3-32.png cocktail-prod-v3-180.png cocktail-prod-v3.ico
+          if ! git diff --cached --quiet; then
+            git commit -m 'interface: favicon cocktail validé en production'
+            git push origin HEAD:main
+          fi
