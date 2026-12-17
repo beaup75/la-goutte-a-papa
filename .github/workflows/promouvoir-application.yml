@@ -1,0 +1,81 @@
+name: Promouvoir application validee
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: promotion-production
+  cancel-in-progress: false
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Recuperer la production
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Capturer la version web de previsualisation
+        run: |
+          set -eu
+          mkdir -p snapshot
+          BASE='https://<scrubbed-url-domain>/la-goutte-a-papa-validation/'
+          curl --fail --location --retry 3 --silent --show-error "${BASE}index.html" -o snapshot/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          class Assets(HTMLParser):
+              def __init__(self): super().__init__(); self.paths=set()
+              def handle_starttag(self,tag,attrs):
+                  d=dict(attrs)
+                  for attr in ('src','href'):
+                      value=d.get(attr,'')
+                      if value.startswith('./'):
+                          path=urlsplit(value).path[2:]
+                          if not path or path.startswith('/') or '..' in path.split('/'):
+                              raise ValueError('Chemin local dangereux: '+value)
+                          self.paths.add(path)
+          s=Path('snapshot/index.html').read_text(encoding='utf-8')
+          for marker in ('Mes recettes préférées','getAuthClient','startRealtime','headerSearchSlot','personalFiltersPanel'):
+              assert marker in s,marker
+          assert 'PRÉVISUALISATION :' not in s and 'previewBuildTag' not in s
+          assert s.count('</head>')==1 and s.count('</body>')==1
+          a=Assets(); a.feed(s)
+          Path('snapshot/manifest.txt').write_text('\n'.join(sorted(a.paths))+'\n',encoding='utf-8')
+          PY
+          while IFS= read -r file; do
+            [ -n "$file" ] || continue
+            mkdir -p "snapshot/$(dirname "$file")"
+            curl --fail --location --retry 3 --silent --show-error "${BASE}${file}" -o "snapshot/${file}"
+            test -s "snapshot/${file}"
+          done < snapshot/manifest.txt
+      - name: Verifier HTML, JavaScript et ressources
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('snapshot/index.html').read_text(encoding='utf-8')
+          scripts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',s,re.S)
+          assert scripts
+          for i,script in enumerate(scripts):Path(f'/tmp/promotion-{i}.js').write_text(script,encoding='utf-8')
+          for file in Path('snapshot/manifest.txt').read_text().splitlines():
+              assert Path('snapshot',file).is_file(),file
+          PY
+          for f in /tmp/promotion-*.js; do node --check "$f"; done
+      - name: Promouvoir le meme contenu sans reconstruction
+        run: |
+          cp snapshot/index.html index.html
+          git add index.html
+          while IFS= read -r file; do
+            [ -n "$file" ] || continue
+            mkdir -p "$(dirname "$file")"
+            cp "snapshot/${file}" "$file"
+            git add -- "$file"
+          done < snapshot/manifest.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m 'production: promouvoir la version web validee'
+            git push origin HEAD:main
+          fi
