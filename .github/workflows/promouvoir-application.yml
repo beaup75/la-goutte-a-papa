@@ -15,9 +15,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: true
-      - name: Capturer la version web de previsualisation
+      - name: Capturer la version approuvee et ses ressources
         run: |
-          set -eu
+          set -euo pipefail
           mkdir -p snapshot
           BASE='https://<scrubbed-url-domain>/la-goutte-a-papa-validation/'
           curl --fail --location --retry 3 --silent --show-error "${BASE}index.html" -o snapshot/index.html
@@ -26,9 +26,10 @@ jobs:
           from html.parser import HTMLParser
           from urllib.parse import urlsplit
           class Assets(HTMLParser):
-              def __init__(self): super().__init__(); self.paths=set()
+              def __init__(self): super().__init__(); self.paths=set(); self.icons=[]
               def handle_starttag(self,tag,attrs):
                   d=dict(attrs)
+                  if tag=='link' and 'icon' in d.get('rel','').lower(): self.icons.append(d.get('href',''))
                   for attr in ('src','href'):
                       value=d.get(attr,'')
                       if value.startswith('./'):
@@ -39,10 +40,14 @@ jobs:
           s=Path('snapshot/index.html').read_text(encoding='utf-8')
           for marker in ('Mes recettes préférées','getAuthClient','startRealtime','headerSearchSlot','personalFiltersPanel'):
               assert marker in s,marker
+          assert '<title>Mes recettes préférées</title>' in s
           assert 'PRÉVISUALISATION :' not in s and 'previewBuildTag' not in s
           assert s.count('</head>')==1 and s.count('</body>')==1
           a=Assets(); a.feed(s)
+          assert a.icons,'Aucun favicon declare dans la version approuvee'
+          assert any(icon.startswith('./') for icon in a.icons),'Favicon local manquant'
           Path('snapshot/manifest.txt').write_text('\n'.join(sorted(a.paths))+'\n',encoding='utf-8')
+          print('Ressources locales:',len(a.paths),'Favicons:',a.icons)
           PY
           while IFS= read -r file; do
             [ -n "$file" ] || continue
@@ -50,21 +55,28 @@ jobs:
             curl --fail --location --retry 3 --silent --show-error "${BASE}${file}" -o "snapshot/${file}"
             test -s "snapshot/${file}"
           done < snapshot/manifest.txt
-      - name: Verifier HTML, JavaScript et ressources
+      - name: Verifier le contenu et creer les empreintes
         run: |
+          set -euo pipefail
           python3 - <<'PY'
           from pathlib import Path
-          import re
+          import re,hashlib
           s=Path('snapshot/index.html').read_text(encoding='utf-8')
           scripts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',s,re.S)
           assert scripts
           for i,script in enumerate(scripts):Path(f'/tmp/promotion-{i}.js').write_text(script,encoding='utf-8')
-          for file in Path('snapshot/manifest.txt').read_text().splitlines():
-              assert Path('snapshot',file).is_file(),file
+          paths=['index.html']+Path('snapshot/manifest.txt').read_text().splitlines()
+          lines=[]
+          for file in paths:
+              p=Path('snapshot')/file
+              assert p.is_file() and p.stat().st_size>0,file
+              lines.append(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+file)
+          Path('snapshot/checksums.sha256').write_text('\n'.join(lines)+'\n',encoding='utf-8')
           PY
           for f in /tmp/promotion-*.js; do node --check "$f"; done
-      - name: Promouvoir le meme contenu sans reconstruction
+      - name: Copier sans reconstruire et verifier les empreintes
         run: |
+          set -euo pipefail
           cp snapshot/index.html index.html
           git add index.html
           while IFS= read -r file; do
@@ -73,9 +85,12 @@ jobs:
             cp "snapshot/${file}" "$file"
             git add -- "$file"
           done < snapshot/manifest.txt
+          cp snapshot/checksums.sha256 .publication-checksums.sha256
+          git add .publication-checksums.sha256
+          sha256sum --check .publication-checksums.sha256
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if ! git diff --cached --quiet; then
-            git commit -m 'production: promouvoir la version web validee'
+            git commit -m 'production: promouvoir exactement la previsualisation approuvee'
             git push origin HEAD:main
           fi
